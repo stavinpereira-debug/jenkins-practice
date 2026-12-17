@@ -1,0 +1,9 @@
+{
+  "name": "jenkins-practice",
+  "version": "1.0.0",
+  "description": "Tiny project for learning Jenkins pipelines",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test"
+  }
+}
