@@ -1,0 +1,38 @@
+// Practice pipeline for Windows (uses "bat"). Paste into a Pipeline job, or use "Pipeline script from SCM".
+pipeline {
+  agent any
+
+  options {
+    timestamps()
+    timeout(time: 10, unit: 'MINUTES')
+  }
+
+  stages {
+    stage('Check tools') {
+      steps {
+        bat 'node -v'
+        bat 'npm -v'
+      }
+    }
+    stage('Test') {
+      steps {
+        bat 'npm test'
+      }
+    }
+    stage('Build') {
+      steps {
+        bat 'npm run build'
+      }
+    }
+    stage('Save result') {
+      steps {
+        archiveArtifacts artifacts: 'dist/**', fingerprint: true
+      }
+    }
+  }
+
+  post {
+    success { echo 'All stages passed.' }
+    failure { echo 'A stage failed: open Console Output and read the first red line.' }
+  }
+}

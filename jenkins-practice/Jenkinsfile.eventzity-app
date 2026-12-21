@@ -1,0 +1,34 @@
+// Pipeline for the Eventzity Expo app. Copy the project to C:\projects\EventzityApp first (Jenkins can't read OneDrive).
+// It only checks the app. It does not change the project.
+pipeline {
+  agent any
+  options { timestamps(); timeout(time: 30, unit: 'MINUTES') }
+  environment {
+    EAS_NO_VCS = '1'
+    APP_DIR = 'C:\\projects\\EventzityApp'
+  }
+  stages {
+    stage('Install') {
+      steps { dir("${env.APP_DIR}") { bat 'npm ci' } }
+    }
+    stage('Type check') {
+      steps { dir("${env.APP_DIR}") { bat 'npx tsc --noEmit' } }
+    }
+    stage('Bundle test') {
+      steps { dir("${env.APP_DIR}") { bat 'npx expo export --platform android' } }
+    }
+  }
+}
+
+// LATER: to build the Android APK from Jenkins, add an Expo token in
+// Manage Jenkins > Credentials as "Secret text" with ID expo-token, then add this stage:
+//
+//   stage('Android APK') {
+//     steps {
+//       withCredentials([string(credentialsId: 'expo-token', variable: 'EXPO_TOKEN')]) {
+//         dir("${env.APP_DIR}") { bat 'eas build --platform android --profile preview --non-interactive' }
+//       }
+//     }
+//   }
+//
+// Never type the token directly into this file.
