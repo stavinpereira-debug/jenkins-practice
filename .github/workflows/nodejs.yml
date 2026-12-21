@@ -3,9 +3,12 @@ name: Node.js CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feature-github-learning
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   test:
