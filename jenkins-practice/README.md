@@ -35,3 +35,4 @@ The Test stage turns red and Build is skipped. Change it back to fix it.
 - Jenkinsfile                 practice pipeline: check tools, test, build, save result
 - Jenkinsfile.eventzity-app   pipeline for the Eventzity app (install, type check, bundle)
 - src, test, scripts          the tiny project
+I am learning Git, GitHub, and Jenkins practically.
