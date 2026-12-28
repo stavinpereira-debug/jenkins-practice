@@ -1,4 +1,3 @@
-
 function withGst(price, rate = 0.18) {
   if (typeof price !== "number" || price < 0) {
     throw new Error("Price must be a positive number");
@@ -12,15 +11,5 @@ function calculateDiscount(price, discount) {
   }
   return price - (price * discount) / 100;
 }
-
-const price = 2000;
-const discount = 10;
-const discountedPrice = calculateDiscount(price, discount);
-const finalPrice = withGst(discountedPrice);
-
-console.log("Original Price: ₹" + price);
-console.log("Discount: " + discount + "%");
-console.log("Price After Discount: ₹" + discountedPrice);
-console.log("Final Price with GST: ₹" + finalPrice);
 
 module.exports = { withGst, calculateDiscount };

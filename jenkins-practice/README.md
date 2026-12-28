@@ -30,12 +30,11 @@ You should see 3 passing tests and "Build finished".
 ## Make it fail on purpose (this teaches you the most)
 Open test/price.test.js, change 2359 to 9999, run the build again.
 The Test stage turns red and Build is skipped. Change it back to fix it.
-GitHub Learning Practice
-This project is used to learn Git, GitHub, and Jenkins.
-Branch Learning
-This change was made inside the feature-github-learning branch.
 
 ## Files
 - Jenkinsfile                 practice pipeline: check tools, test, build, save result
 - Jenkinsfile.eventzity-app   pipeline for the Eventzity app (install, type check, bundle)
 - src, test, scripts          the tiny project
+
+I am learning Git, GitHub, and Jenkins practically.
+>>>>>>> origin/main
